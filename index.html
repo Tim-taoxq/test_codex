@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小红书笔记 Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>小红书笔记生成 Agent</h1>
+      <p class="subtitle">填入你的 OpenAI Key，点击生成即可得到可直接发布的笔记。</p>
+
+      <section class="card">
+        <h2>1) API 设置</h2>
+        <label for="apiKey">OpenAI API Key</label>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+          <button id="toggleKey" type="button" class="secondary">显示</button>
+        </div>
+        <div class="row">
+          <button id="saveKey" type="button" class="secondary">保存到本地</button>
+          <button id="clearKey" type="button" class="secondary">清空</button>
+        </div>
+        <p class="hint">Key 仅保存在你浏览器 localStorage，不会上传到本仓库。</p>
+      </section>
+
+      <section class="card">
+        <h2>2) 内容参数</h2>
+        <label for="topic">主题</label>
+        <input id="topic" type="text" placeholder="例如：30天减脂饮食计划" />
+
+        <label for="audience">目标人群</label>
+        <input id="audience" type="text" placeholder="例如：上班族女生" />
+
+        <label for="tone">语气风格</label>
+        <select id="tone">
+          <option>真诚分享</option>
+          <option>干货清单</option>
+          <option>种草安利</option>
+          <option>故事叙述</option>
+        </select>
+
+        <label for="length">字数区间</label>
+        <select id="length">
+          <option>200-300字</option>
+          <option selected>300-500字</option>
+          <option>500-800字</option>
+        </select>
+
+        <label for="extra">补充要求（可选）</label>
+        <textarea id="extra" rows="3" placeholder="例如：加入3个行动建议，结尾加互动提问"></textarea>
+
+        <label for="model">模型（可改）</label>
+        <input id="model" type="text" value="gpt-4.1-mini" />
+
+        <button id="generate" type="button" class="primary">生成笔记</button>
+      </section>
+
+      <section class="card">
+        <div class="result-head">
+          <h2>3) 生成结果</h2>
+          <button id="copyBtn" type="button" class="secondary" disabled>复制结果</button>
+        </div>
+        <pre id="result">还没有内容，先点击“生成笔记”。</pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
